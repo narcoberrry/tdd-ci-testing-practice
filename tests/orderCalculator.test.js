@@ -19,3 +19,7 @@ test("4. 조건부 및 특급 배송비 계산", () => {
   expect(calc.calculateShipping(30000, false)).toBe(3000);
   expect(calc.calculateShipping(50000, true)).toBe(2500);
 });
+test("5. 포인트 차감 및 최종 정산", () => {
+  const res = calc.calculateFinalOrder({ items: [{ price: 20000, qty: 2 }], tier: "GOLD", coupon: "SAVE5000", points: 20000, express: false });
+  expect(res).toEqual({ subtotal: 40000, discounted: 31000, usedPoints: 15500, shipping: 3000, total: 18500 });
+});
