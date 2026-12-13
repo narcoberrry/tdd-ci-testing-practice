@@ -8,3 +8,9 @@ test("2. 회원 등급 할인 적용", () => {
   expect(calc.applyTierDiscount(10000, "GOLD")).toBe(9000);
   expect(calc.applyTierDiscount(10000, "BASIC")).toBe(10000);
 });
+test("3. 쿠폰 할인 및 한도 제한", () => {
+  expect(calc.applyCoupon(40000, "SAVE5000")).toBe(35000);
+  expect(calc.applyCoupon(20000, "SAVE5000")).toBe(20000);
+  expect(calc.applyCoupon(100000, "PERCENT15")).toBe(90000);
+  expect(calc.applyCoupon(20000, "NONE")).toBe(20000);
+});
