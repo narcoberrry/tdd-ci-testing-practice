@@ -2,4 +2,5 @@ exports.calculateSubtotal = (items) => {
   if (!Array.isArray(items) || !items.length) throw new Error("EMPTY_ITEMS");
   return items.reduce((sum, { price, qty }) => sum + price * qty, 0);
 };
-exports.applyTierDiscount = (amt, tier) => tier === "VIP" ? amt * 0.8 : tier === "GOLD" ? amt * 0.9 : amt;
+const TIER_RATES = { VIP: 0.2, GOLD: 0.1, BASIC: 0 };
+exports.applyTierDiscount = (amt, tier = "BASIC") => Math.round(amt * (1 - (TIER_RATES[tier] || 0)));
