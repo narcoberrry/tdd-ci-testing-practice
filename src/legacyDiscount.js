@@ -1,7 +1,9 @@
+const LEGACY_RULES = {
+  STAFF: (_, isHoliday) => (isHoliday ? 0.7 : 0.8),
+  PARTNER: (qty) => (qty >= 10 ? 0.85 : 0.95)
+};
 function calcLegacyPrice(type, price, qty, isHoliday) {
-  let total = price * qty;
-  if (type === "STAFF") { if (isHoliday) { total = total * 0.7; } else { total = total * 0.8; } }
-  else if (type === "PARTNER") { if (qty >= 10) { total = total * 0.85; } else { total = total * 0.95; } }
-  return Math.round(total);
+  const rate = LEGACY_RULES[type] ? LEGACY_RULES[type](qty, isHoliday) : 1;
+  return Math.round(price * qty * rate);
 }
 module.exports = { calcLegacyPrice };
