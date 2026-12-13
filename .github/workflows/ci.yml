@@ -1,0 +1,19 @@
+name: TDD Coverage & Playwright E2E CI
+on: [push, pull_request]
+jobs:
+  unit-and-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci && npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test e2e/checkout.spec.js
+      - name: Capture Screenshot on Intentional Failure Demo
+        run: npx playwright test e2e/failure-demo.spec.js || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-failure-screenshot
+          path: test-results/
