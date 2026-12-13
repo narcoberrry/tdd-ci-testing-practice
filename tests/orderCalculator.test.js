@@ -14,3 +14,8 @@ test("3. 쿠폰 할인 및 한도 제한", () => {
   expect(calc.applyCoupon(100000, "PERCENT15")).toBe(90000);
   expect(calc.applyCoupon(20000, "NONE")).toBe(20000);
 });
+test("4. 조건부 및 특급 배송비 계산", () => {
+  expect(calc.calculateShipping(50000, false)).toBe(0);
+  expect(calc.calculateShipping(30000, false)).toBe(3000);
+  expect(calc.calculateShipping(50000, true)).toBe(2500);
+});
